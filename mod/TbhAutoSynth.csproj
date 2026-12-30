@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TbhAutoSynth</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>netcoreapp6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="BepInEx.Core">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/core/BepInEx.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/core/0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/Il2Cppmscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/core/Il2CppInterop.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/core/BepInEx.Unity.IL2CPP.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/Unity.InputSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="ACTk.Runtime">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/ACTk.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>../.steam/steam/steamapps/common/TaskbarHero/BepInEx/interop/UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

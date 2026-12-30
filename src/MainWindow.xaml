@@ -1,0 +1,1075 @@
+<Window x:Class="TBHAutoStudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:TBHAutoStudio.Controls"
+        Title="TBH Auto"
+        Icon="Assets/AppIcon.ico"
+        Width="1180"
+        Height="800"
+        MinWidth="920"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundGradient}"
+        FontFamily="{StaticResource TextFont}"
+        Foreground="{StaticResource TextPrimary}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <Grid>
+        <!-- Layer 1: Obsidian & Crimson Wallpaper -->
+        <Image Source="Assets/HeroBackground.jpg"
+               Stretch="UniformToFill"
+               Opacity="0.68"
+               IsHitTestVisible="False"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+        <Rectangle IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#4C060405" Offset="0" />
+                    <GradientStop Color="#1E060405" Offset="0.38" />
+                    <GradientStop Color="#66060405" Offset="1" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Layer 2: Main Content Shell -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Sub-Page Navigation Bar -->
+            <Border x:Name="SubPageHeader"
+                    Grid.Row="0"
+                    Visibility="Collapsed"
+                    Height="56"
+                    Background="#99100B0D"
+                    BorderBrush="{StaticResource Hairline}"
+                    BorderThickness="0,0,0,1">
+                <Grid Margin="22,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Button Style="{StaticResource BarButton}" Click="OnBackToHomeClick">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource IconFont}" FontSize="12" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{StaticResource CrimsonLight}" />
+                                <TextBlock x:Name="LblBackHome" Text="Trang chủ" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <TextBlock x:Name="SubPageTitleText"
+                               Text="Cài đặt"
+                               FontFamily="{StaticResource DisplayFont}"
+                               FontSize="19"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+
+                    <Border HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Background="#66000000"
+                            BorderBrush="{StaticResource TileBorder}"
+                            BorderThickness="1"
+                            Padding="12,5"
+                            CornerRadius="14">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="HeaderStatusDot" Width="8" Height="8" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                            <TextBlock x:Name="HeaderStatusText" Text="Sẵn sàng" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource DetailText}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
+            <ScrollViewer x:Name="HomeView"
+                          Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid MaxWidth="1110" Margin="26,18,26,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Top Brand Header -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="48"
+                                    Height="48"
+                                    CornerRadius="13"
+                                    BorderBrush="#88FF4D6D"
+                                    BorderThickness="1.2"
+                                    Effect="{StaticResource PrimaryShadow}">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="Assets/AppIcon.png" Stretch="UniformToFill" />
+                                </Border.Background>
+                            </Border>
+                            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="TBH Auto"
+                                               FontFamily="{StaticResource DisplayFont}"
+                                               FontSize="23"
+                                               FontWeight="Bold"
+                                               Foreground="#FFFFFF" />
+                                    <Border Background="#2EE11D48"
+                                            BorderBrush="#66FF4D6D"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Padding="8,2"
+                                            Margin="10,0,0,0"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="COMMUNITY EDITION"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource CrimsonLight}" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock x:Name="LblBrandSubtitle"
+                                           Text="Tự động hóa Cube &amp; Kho đồ an toàn cho Taskbar Hero"
+                                           FontSize="13"
+                                           FontWeight="Medium"
+                                           Foreground="{StaticResource CrimsonSoft}"
+                                           Margin="0,2,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Header Action Pills -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource BarButton}" Margin="0,0,8,0" Click="OnToggleLanguageClick" ToolTip="Switch Vietnamese / English">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE774;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource CrimsonSoft}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <TextBlock x:Name="LblLangToggle" Text="VI / EN" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource BarButton}" Margin="0,0,8,0" Click="OnOpenGameFolderClick">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource CrimsonSoft}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                    <TextBlock x:Name="LblBtnGameFolder" Text="Thư mục Game" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="InstallModHeaderBtn" Style="{StaticResource BarButton}" Margin="0,0,8,0" Click="OnInstallModClick">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource CrimsonLight}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                    <TextBlock x:Name="InstallModHeaderText" Text="Cài đặt Mod" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource BarButton}" Margin="0,0,8,0" Click="OnOpenLogsViewClick">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE9F9;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource CrimsonSoft}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                    <TextBlock x:Name="LblBtnLogs" Text="Nhật ký" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource BarButton}" Click="OnOpenSettingsViewClick">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource CrimsonSoft}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                    <TextBlock x:Name="LblBtnSettings" Text="Cài đặt" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Banners -->
+                    <StackPanel Grid.Row="1">
+                        <Border x:Name="UpdateAvailableBanner"
+                                Visibility="Collapsed"
+                                Margin="0,0,0,12"
+                                Padding="16,11"
+                                CornerRadius="14"
+                                Background="#3322C55E"
+                                BorderBrush="#664ADE80"
+                                BorderThickness="1.2">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="#4ADE80" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                    <StackPanel>
+                                        <TextBlock x:Name="UpdateBannerTitleText" Text="Đã có bản TBH Auto mới!" FontWeight="Bold" FontSize="13.5" Foreground="#FFFFFF" />
+                                        <TextBlock x:Name="UpdateBannerSubText" Text="Tự động kiểm tra SHA-256 &amp; cập nhật an toàn." FontSize="12" Foreground="{StaticResource DetailText}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnBannerUpdateNow" Style="{StaticResource PrimaryButton}" Height="34" Padding="16,0" FontSize="12.5" Margin="0,0,8,0" Click="OnApplyUpdateClick">
+                                        <TextBlock x:Name="LblBannerUpdateNow" Text="Cập nhật ngay" />
+                                    </Button>
+                                    <Button Style="{StaticResource BarButton}" Height="34" Padding="12,0" FontSize="12" Click="OnOpenReleasePageClick">
+                                        <TextBlock x:Name="LblBannerViewRelease" Text="Xem Release" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="ModSetupBanner"
+                                Visibility="Collapsed"
+                                Margin="0,0,0,14"
+                                Padding="16,12"
+                                CornerRadius="14"
+                                Background="#38E11D48"
+                                BorderBrush="{StaticResource CardBorder}"
+                                BorderThickness="1.2">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE946;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{StaticResource CrimsonLight}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                    <StackPanel>
+                                        <TextBlock x:Name="BannerTitleText" Text="Đã tìm thấy Taskbar Hero — chưa cài bộ nạp Mod Tự Động" FontWeight="Bold" FontSize="13.5" Foreground="#FFFFFF" />
+                                        <TextBlock x:Name="BannerSubText" Text="Bấm nút bên phải để cài BepInEx + TBH Auto Community v1.0.0 chỉ với 1 chạm." FontSize="12.5" Foreground="{StaticResource DetailText}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Height="36" Padding="18,0" FontSize="13" Click="OnInstallModClick">
+                                    <TextBlock x:Name="LblBannerInstallBtn" Text="⚡ Cài Mod 1 Chạm" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Two-Column Dashboard Grid -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.06*" />
+                            <ColumnDefinition Width="20" />
+                            <ColumnDefinition Width="0.98*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- ========== LEFT COLUMN: HERO CARD & 4 CLEAN QOL SWITCHES ========== -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="LblLeftColTitle"
+                                       Text="Vào game &amp; Tự động hóa"
+                                       FontFamily="{StaticResource DisplayFont}"
+                                       FontSize="19"
+                                       FontWeight="Bold"
+                                       Margin="2,0,0,3" />
+                            <TextBlock x:Name="LblLeftColSub"
+                                       Text="Điều khiển tức thì không chiếm chuột — 100% tiện ích QoL an toàn"
+                                       FontSize="12.5"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       Margin="2,0,0,12" />
+
+                            <!-- HERO CONTROL CARD -->
+                            <Border CornerRadius="{StaticResource CornerLarge}"
+                                    Background="{StaticResource CardSurface}"
+                                    BorderBrush="{StaticResource CardBorder}"
+                                    BorderThickness="1.2"
+                                    Effect="{StaticResource CardShadow}"
+                                    Margin="0,0,0,14">
+                                <Grid>
+                                    <Border CornerRadius="{StaticResource CornerLarge}" Background="{StaticResource TileGlow}" IsHitTestVisible="False" />
+                                    <StackPanel Margin="20,18,20,18">
+                                        <Grid>
+                                            <Border HorizontalAlignment="Left"
+                                                    Background="#80000000"
+                                                    BorderBrush="#26FFFFFF"
+                                                    BorderThickness="1"
+                                                    Padding="11,5"
+                                                    CornerRadius="13">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse x:Name="HeroStatusDot" Width="8" Height="8" Fill="{StaticResource WarningBrush}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                                    <TextBlock x:Name="HeroStatusBadge" Text="Đang kiểm tra..." FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border HorizontalAlignment="Right"
+                                                    Background="#16FFFFFF"
+                                                    CornerRadius="11"
+                                                    Padding="10,4"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock x:Name="VersionChipText" Text="Game v1.4.4 • v1.0.0" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" />
+                                            </Border>
+                                        </Grid>
+
+                                        <Grid Margin="0,16,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <controls:GlowIcon Glyph="&#xE7FC;" IconSize="50" VerticalAlignment="Center" />
+                                            <StackPanel Grid.Column="1" Margin="15,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock x:Name="HeroHeadlineText"
+                                                           Text="Sẵn sàng tự động hóa?"
+                                                           FontFamily="{StaticResource DisplayFont}"
+                                                           FontSize="19"
+                                                           FontWeight="Bold" />
+                                                <TextBlock x:Name="HeroDetailText"
+                                                           Text="Tự động mở rương, ăn mòn theo bộ lọc, tổng hợp trang bị và phân loại kho đồ."
+                                                           FontSize="12.5"
+                                                           Foreground="{StaticResource DetailText}"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,4,0,0" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- 6-Stat Telemetry Strip -->
+                                        <Border Background="#58000000"
+                                                BorderBrush="#1FFFFFFF"
+                                                BorderThickness="1"
+                                                CornerRadius="12"
+                                                Padding="10,9"
+                                                Margin="0,0,0,14">
+                                            <UniformGrid Columns="3" Rows="2">
+                                                <StackPanel Margin="4,2">
+                                                    <TextBlock x:Name="LblStatPhase" Text="PHA HIỆN TẠI" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" />
+                                                    <TextBlock x:Name="StatPhaseText" Text="Đang chờ" FontSize="13" FontWeight="Bold" Foreground="{StaticResource CrimsonLight}" Margin="0,1,0,0" />
+                                                </StackPanel>
+                                                <StackPanel Margin="4,2">
+                                                    <TextBlock x:Name="LblStatCycles" Text="VÒNG ĐÃ CHẠY" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" />
+                                                    <TextBlock x:Name="StatCyclesText" Text="0" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,1,0,0" />
+                                                </StackPanel>
+                                                <StackPanel Margin="4,2">
+                                                    <TextBlock x:Name="LblStatChests" Text="MỞ RƯƠNG" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" />
+                                                    <TextBlock x:Name="StatChestsText" Text="0" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,1,0,0" />
+                                                </StackPanel>
+                                                <StackPanel Margin="4,4,4,2">
+                                                    <TextBlock x:Name="LblStatCorroded" Text="ĐÃ ĂN MÒN" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" />
+                                                    <TextBlock x:Name="StatCorrodedText" Text="0" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,1,0,0" />
+                                                </StackPanel>
+                                                <StackPanel Margin="4,4,4,2">
+                                                    <TextBlock x:Name="LblStatSynth" Text="TỔNG HỢP" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" />
+                                                    <TextBlock x:Name="StatSynthText" Text="0" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,1,0,0" />
+                                                </StackPanel>
+                                                <StackPanel Margin="4,4,4,2">
+                                                    <TextBlock x:Name="LblStatStashed" Text="ĐÃ CẤT KHO" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" />
+                                                    <TextBlock x:Name="StatStashedText" Text="0" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,1,0,0" />
+                                                </StackPanel>
+                                            </UniformGrid>
+                                        </Border>
+
+                                        <Button x:Name="HeroPrimaryBtn"
+                                                Style="{StaticResource PrimaryButton}"
+                                                Height="42"
+                                                Click="OnHeroPrimaryActionClick">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock x:Name="HeroPrimaryIcon" Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" Margin="0,0,9,0" />
+                                                <TextBlock x:Name="HeroPrimaryLabel" Text="Bắt đầu tự động hóa" FontSize="15" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+
+                                        <Grid Margin="0,10,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Style="{StaticResource SecondaryButton}" Click="OnRunOnceClick">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="11" Foreground="{StaticResource CrimsonLight}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                    <TextBlock x:Name="LblBtnRunOnce" Text="Chạy 1 vòng (F7)" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Click="OnToggleAutoClick">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE769;" FontFamily="{StaticResource IconFont}" FontSize="11" Foreground="{StaticResource CrimsonSoft}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                    <TextBlock x:Name="LblBtnToggleAuto" Text="Bật / Tắt Auto (F8)" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="4" Style="{StaticResource SecondaryButton}" Padding="14,0" Click="OnRestartGameClick">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE72C;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{StaticResource CrimsonSoft}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                    <TextBlock x:Name="LblBtnRestartGame" Text="Mở lại Game" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- 4 CLEAN QOL FEATURE SWITCH CARDS -->
+                            <Border Style="{StaticResource InteractiveCard}" Padding="15,12" Margin="0,0,0,9">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:GlowIcon Glyph="&#xE7B8;" IconSize="38" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Margin="13,0,12,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblFeat1Title" Text="1. Tự động mở rương màn chơi" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblFeat1Desc" Text="Mở toàn bộ rương Thường, Boss và Vùng Đất Dịch Bệnh mỗi đầu chu kỳ." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="SwOpenChest" Grid.Column="2" Style="{StaticResource CrimsonSwitch}" VerticalAlignment="Center" Click="OnFeatureSwitchChanged" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource InteractiveCard}" Padding="15,12" Margin="0,0,0,9">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:GlowIcon Glyph="&#xE945;" IconSize="38" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Margin="13,0,12,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblFeat2Title" Text="2. Tự động Ăn Mòn (Đá / Nguyên liệu / Trang bị)" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblFeat2Desc" Text="Ăn mòn vật phẩm theo phẩm cấp bạn chọn ở bảng bên phải (tự bảo vệ đồ khóa tay &amp; Thánh Tích)." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="SwCorrosion" Grid.Column="2" Style="{StaticResource CrimsonSwitch}" VerticalAlignment="Center" Click="OnFeatureSwitchChanged" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource InteractiveCard}" Padding="15,12" Margin="0,0,0,9">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:GlowIcon Glyph="&#xF158;" IconSize="38" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Margin="13,0,12,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblFeat3Title" Text="3. Chỉ Tổng hợp Trang bị trong Cube" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblFeat3Desc" Text="Khóa đúng mục Tổng hợp Trang bị, tự lặp khi đầy 9 ô và bỏ qua nguyên liệu / phụ kiện." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="SwSynthesis" Grid.Column="2" Style="{StaticResource CrimsonSwitch}" VerticalAlignment="Center" Click="OnFeatureSwitchChanged" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource InteractiveCard}" Padding="15,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:GlowIcon Glyph="&#xE8F1;" IconSize="38" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Margin="13,0,12,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblFeat4Title" Text="4. Tự động phân loại Kho đồ &amp; Kho Nguyên Liệu" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblFeat4Desc" Text="Cất Trang bị, Hộp &amp; Thánh Tích vào Tab 1–7; cất Đá Hiến Dâng, Cuộn giấy, Đá Linh Hồn vào Kho Nguyên Liệu." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="SwOrganizeStash" Grid.Column="2" Style="{StaticResource CrimsonSwitch}" VerticalAlignment="Center" Click="OnFeatureSwitchChanged" />
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- ========== RIGHT COLUMN: QUICK TILES ========== -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock x:Name="LblRightColTitle"
+                                       Text="Theo cách của bạn"
+                                       FontFamily="{StaticResource DisplayFont}"
+                                       FontSize="19"
+                                       FontWeight="Bold"
+                                       Margin="2,0,0,3" />
+                            <TextBlock x:Name="LblRightColSub"
+                                       Text="Chỉnh nhanh phẩm cấp ghép, bộ lọc ăn mòn và ngăn kho đồ"
+                                       FontSize="12.5"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       Margin="2,0,0,12" />
+
+                            <!-- Tile Card 1: Grade Limit & Cycle Timing -->
+                            <Border CornerRadius="{StaticResource CornerLarge}"
+                                    Background="{StaticResource CardSurface}"
+                                    BorderBrush="{StaticResource TileBorder}"
+                                    BorderThickness="1"
+                                    Padding="16,13"
+                                    Margin="0,0,0,10">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <controls:GlowIcon Glyph="&#xE9E9;" IconSize="32" />
+                                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="LblCard1Title" Text="Giới hạn Tổng hợp &amp; Nhịp độ" FontSize="14.5" FontWeight="Bold" />
+                                            <TextBlock x:Name="LblCard1Sub" Text="Tự động áp dụng ngay trong game (~0.25 giây)" FontSize="11.2" Foreground="{StaticResource TextSecondary}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="170" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="LblMaxGrade" Text="Phẩm cấp tổng hợp Trang bị tối đa:" VerticalAlignment="Center" FontSize="12.8" Foreground="{StaticResource DetailText}" />
+                                        <ComboBox x:Name="CmbMaxGrade" Grid.Column="1" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,9">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="72" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="LblCycleSec" Text="Chu kỳ lặp lại mỗi vòng (giây):" VerticalAlignment="Center" FontSize="12.8" Foreground="{StaticResource DetailText}" />
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,6,0" VerticalAlignment="Center">
+                                            <Button Content="60s" Style="{StaticResource BarButton}" Height="26" Padding="9,0" FontSize="11.2" Margin="0,0,4,0" Click="OnPresetInterval60Click" />
+                                            <Button Content="120s" Style="{StaticResource BarButton}" Height="26" Padding="9,0" FontSize="11.2" Click="OnPresetInterval120Click" />
+                                        </StackPanel>
+                                        <TextBox x:Name="TxtCycleInterval" Grid.Column="2" Style="{StaticResource DarkTextBox}" TextAlignment="Center" LostFocus="OnQuickTextLostFocus" />
+                                    </Grid>
+
+                                    <Border Height="1" Background="{StaticResource Hairline}" Margin="0,0,0,8" />
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblAutoStart" Text="Tự chạy khi mở game" VerticalAlignment="Center" FontSize="12.2" Foreground="{StaticResource DetailText}" />
+                                            <CheckBox x:Name="SwAutoStart" Grid.Column="1" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                        </Grid>
+                                        <Grid Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblPauseMouse" Text="Tạm dừng khi di chuột" VerticalAlignment="Center" FontSize="12.2" Foreground="{StaticResource DetailText}" />
+                                            <CheckBox x:Name="SwPauseOnActivity" Grid.Column="1" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                        </Grid>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Tile Card 2: Corrosion Grade Filters (2x2 Grid) -->
+                            <Border CornerRadius="{StaticResource CornerLarge}"
+                                    Background="{StaticResource CardSurface}"
+                                    BorderBrush="{StaticResource TileBorder}"
+                                    BorderThickness="1"
+                                    Padding="16,13"
+                                    Margin="0,0,0,10">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <controls:GlowIcon Glyph="&#xE71C;" IconSize="32" />
+                                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="LblCard2Title" Text="Bộ lọc Ăn Mòn (&#x2264; phẩm cấp chọn)" FontSize="14.5" FontWeight="Bold" />
+                                            <TextBlock x:Name="LblCard2Sub" Text="Chọn mức tối đa cho từng loại đá, nguyên liệu &amp; trang bị (trừ Thánh Tích)" FontSize="11.2" Foreground="{StaticResource TextSecondary}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="12" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="8" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock x:Name="LblCorrDeco" Text="Đá Trang trí:" FontSize="12" Foreground="{StaticResource DetailText}" Margin="2,0,0,4" />
+                                            <ComboBox x:Name="CmbCorrDecoration" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock x:Name="LblCorrEng" Text="Đá Chạm khắc:" FontSize="12" Foreground="{StaticResource DetailText}" Margin="2,0,0,4" />
+                                            <ComboBox x:Name="CmbCorrEngraving" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.Column="0">
+                                            <TextBlock x:Name="LblCorrCraft" Text="Nguyên liệu Chế tạo:" FontSize="12" Foreground="{StaticResource DetailText}" Margin="2,0,0,4" />
+                                            <ComboBox x:Name="CmbCorrCrafting" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.Column="2">
+                                            <TextBlock x:Name="LblCorrGear" Text="Trang bị (trừ Thánh Tích):" FontSize="12" Foreground="{StaticResource CrimsonLight}" FontWeight="SemiBold" Margin="2,0,0,4" />
+                                            <ComboBox x:Name="CmbCorrGear" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Tile Card 3: Stash Tabs & Material Stash Pills -->
+                            <Border CornerRadius="{StaticResource CornerLarge}"
+                                    Background="{StaticResource CardSurface}"
+                                    BorderBrush="{StaticResource TileBorder}"
+                                    BorderThickness="1"
+                                    Padding="16,13">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <controls:GlowIcon Glyph="&#xE8B7;" IconSize="32" />
+                                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="LblCard3Title" Text="Phân bổ Ngăn Kho đồ &amp; Kho Nguyên Liệu" FontSize="14.5" FontWeight="Bold" />
+                                            <TextBlock x:Name="LblCard3Sub" Text="Chọn Tab muốn cất (hoặc Không cất) và bật/tắt từng loại nguyên liệu" FontSize="11.2" Foreground="{StaticResource TextSecondary}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="116" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="LblTabGear" Text="Trang bị cấp cao (&gt; giới hạn ghép):" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource DetailText}" />
+                                        <ComboBox x:Name="CmbTabGear" Grid.Column="1" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="116" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="LblTabReliquary" Text="Hộp Thánh Tích (Bất tử trở lên):" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource DetailText}" />
+                                        <ComboBox x:Name="CmbTabReliquary" Grid.Column="1" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="116" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="LblTabRelic" Text="Thánh Tích lẻ (Bất tử trở lên):" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource DetailText}" />
+                                        <ComboBox x:Name="CmbTabRelic" Grid.Column="1" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="116" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="LblTabLow" Text="Đồ Thánh Tích cấp thấp (&#x2264; Huyền thoại):" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource DetailText}" />
+                                        <ComboBox x:Name="CmbTabLow" Grid.Column="1" Style="{StaticResource DarkComboBox}" SelectionChanged="OnQuickComboChanged" />
+                                    </Grid>
+
+                                    <Border Height="1" Background="{StaticResource Hairline}" Margin="0,0,0,9" />
+                                    <TextBlock x:Name="LblMatStashHeader" Text="Tự động cất vào Kho Nguyên Liệu:" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource CrimsonLight}" Margin="0,0,0,7" />
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="6" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="6" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Border Grid.Row="0" Grid.Column="0" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                            <Grid>
+                                                <TextBlock x:Name="LblMatOffer" Text="Đá / Xu Hiến Dâng" VerticalAlignment="Center" FontSize="12" Foreground="#FFFFFF" FontWeight="SemiBold" />
+                                                <CheckBox x:Name="SwStashOffering" HorizontalAlignment="Right" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="2" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                            <Grid>
+                                                <TextBlock x:Name="LblMatSoul" Text="Đá Linh Hồn" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource DetailText}" />
+                                                <CheckBox x:Name="SwStashSoulstone" HorizontalAlignment="Right" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Grid.Row="2" Grid.Column="0" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                            <Grid>
+                                                <TextBlock x:Name="LblMatDeco" Text="Đá Trang trí (cao)" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource DetailText}" />
+                                                <CheckBox x:Name="SwStashDecoration" HorizontalAlignment="Right" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Row="2" Grid.Column="2" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                            <Grid>
+                                                <TextBlock x:Name="LblMatEng" Text="Đá Chạm khắc (cao)" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource DetailText}" />
+                                                <CheckBox x:Name="SwStashEngraving" HorizontalAlignment="Right" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Grid.Row="4" Grid.Column="0" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                            <Grid>
+                                                <TextBlock x:Name="LblMatCraft" Text="NL Chế tạo (cao)" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource DetailText}" />
+                                                <CheckBox x:Name="SwStashCrafting" HorizontalAlignment="Right" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Row="4" Grid.Column="2" Background="#14FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                            <Grid>
+                                                <TextBlock x:Name="LblMatIns" Text="Cuộn giấy Khắc Ấn" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource DetailText}" />
+                                                <CheckBox x:Name="SwStashInscription" HorizontalAlignment="Right" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Bottom Keycap Bar -->
+                    <Border Grid.Row="3"
+                            Margin="0,16,0,0"
+                            Padding="16,10"
+                            CornerRadius="14"
+                            Background="#550E090B"
+                            BorderBrush="#1EFFFFFF"
+                            BorderThickness="1">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Background="#22FFFFFF" BorderBrush="#44FF4D6D" BorderThickness="1,1,1,2" CornerRadius="6" Padding="8,2" Margin="0,0,6,0">
+                                    <TextBlock Text="F7" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CrimsonLight}" />
+                                </Border>
+                                <TextBlock x:Name="LblKeyF7" Text="Chạy 1 vòng" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,18,0" />
+
+                                <Border Background="#22FFFFFF" BorderBrush="#44FF4D6D" BorderThickness="1,1,1,2" CornerRadius="6" Padding="8,2" Margin="0,0,6,0">
+                                    <TextBlock Text="F8" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CrimsonLight}" />
+                                </Border>
+                                <TextBlock x:Name="LblKeyF8" Text="Bật / Tắt tự động" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,18,0" />
+
+                                <Border Background="#22FFFFFF" BorderBrush="#44FF4D6D" BorderThickness="1,1,1,2" CornerRadius="6" Padding="8,2" Margin="0,0,6,0">
+                                    <TextBlock Text="F9" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CrimsonLight}" />
+                                </Border>
+                                <TextBlock x:Name="LblKeyF9" Text="Kích hoạt Cube" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,18,0" />
+
+                                <Border Background="#22FFFFFF" BorderBrush="#44FF4D6D" BorderThickness="1,1,1,2" CornerRadius="6" Padding="8,2" Margin="0,0,6,0">
+                                    <TextBlock Text="F10" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CrimsonLight}" />
+                                </Border>
+                                <TextBlock x:Name="LblKeyF10" Text="Kiểm tra trạng thái" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <TextBlock x:Name="FooterPathText"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       TextTrimming="CharacterEllipsis"
+                                       MaxWidth="420" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- ==================== VIEW 2: SETTINGS ==================== -->
+            <Grid x:Name="SettingsView"
+                  Grid.Row="1"
+                  Visibility="Collapsed"
+                  MaxWidth="1120"
+                  Margin="26,20,26,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="260" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Navigation Sidebar -->
+                <Border Grid.Column="0"
+                        CornerRadius="{StaticResource CornerLarge}"
+                        Background="{StaticResource SettingsSidebarSurface}"
+                        BorderBrush="{StaticResource TileBorder}"
+                        BorderThickness="1"
+                        Padding="12,14">
+                    <StackPanel>
+                        <TextBlock x:Name="LblNavHeader" Text="CÀI ĐẶT" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" Margin="10,2,0,10" />
+
+                        <RadioButton x:Name="NavGameMod" Style="{StaticResource SidebarNavRadio}" IsChecked="True" Checked="OnSettingsNavChecked" Tag="Mod">
+                            <StackPanel>
+                                <TextBlock x:Name="LblNavModTitle" Text="Game, Mod &amp; Cập nhật" FontSize="14" />
+                                <TextBlock x:Name="LblNavModSub" Text="Đường dẫn Steam, cài Mod, Auto-Updater" FontSize="11.2" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavCubeLimits" Style="{StaticResource SidebarNavRadio}" Checked="OnSettingsNavChecked" Tag="Cube">
+                            <StackPanel>
+                                <TextBlock x:Name="LblNavCubeTitle" Text="Cube &amp; Giới hạn an toàn" FontSize="14" />
+                                <TextBlock x:Name="LblNavCubeSub" Text="Số mẻ ghép, ăn mòn tối đa / vòng" FontSize="11.2" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavTiming" Style="{StaticResource SidebarNavRadio}" Checked="OnSettingsNavChecked" Tag="Timing">
+                            <StackPanel>
+                                <TextBlock x:Name="LblNavTimeTitle" Text="Nhịp độ &amp; Độ trễ thao tác" FontSize="14" />
+                                <TextBlock x:Name="LblNavTimeSub" Text="Tốc độ bấm Cube, thời gian chờ chuột" FontSize="11.2" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+
+                <!-- Right Detail Pane -->
+                <Border Grid.Column="2"
+                        CornerRadius="{StaticResource CornerLarge}"
+                        Background="{StaticResource SettingsDetailSurface}"
+                        BorderBrush="{StaticResource TileBorder}"
+                        BorderThickness="1"
+                        Padding="28,24">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="780" HorizontalAlignment="Left" Width="740">
+
+                            <!-- SECTION A: GAME, MOD & VERIFIED AUTO-UPDATER -->
+                            <StackPanel x:Name="PanelSettingsMod">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                                    <controls:GlowIcon Glyph="&#xE896;" IconSize="48" />
+                                    <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblSetModTitle" Text="Game, Mod &amp; Tự động cập nhật" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblSetModSub" Text="Cài đặt BepInEx + TBH Auto Community v1.0.0 và xác thực cập nhật SHA-256" FontSize="13" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Border Background="#12FFFFFF" BorderBrush="{StaticResource TileBorder}" BorderThickness="1" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock x:Name="LblGameDirHeader" Text="Thư mục cài đặt Taskbar Hero (Windows)" FontSize="14" FontWeight="Bold" Margin="0,0,0,8" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="10" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="TxtSettingsGamePath" Style="{StaticResource DarkTextBox}" IsReadOnly="True" />
+                                            <Button x:Name="BtnBrowseDir" Grid.Column="2" Content="Đổi thư mục..." Style="{StaticResource SecondaryButton}" Click="OnBrowseGameDirClick" />
+                                            <Button x:Name="BtnAutoSteam" Grid.Column="4" Content="Tự dò Steam" Style="{StaticResource SecondaryButton}" Click="OnAutoDetectSteamClick" />
+                                        </Grid>
+                                        <TextBlock x:Name="SettingsModStatusText" Text="..." FontSize="12.5" Foreground="{StaticResource CrimsonSoft}" Margin="0,10,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#12FFFFFF" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock x:Name="LblModInstallHeader" Text="Cài đặt / Cập nhật / Gỡ bỏ Mod 1 chạm" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblModInstallDesc"
+                                                   Text="Gói nhúng sẵn: Unity Doorstop x64 + .NET 6 CoreCLR + BepInEx 6 IL2CPP + TBH Auto Community v1.0.0 (giữ nguyên file .cfg của bạn khi cập nhật)."
+                                                   FontSize="12.5"
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,14" />
+                                        <WrapPanel>
+                                            <Button Style="{StaticResource PrimaryButton}" Height="38" Padding="20,0" Margin="0,0,10,6" Click="OnInstallModClick">
+                                                <TextBlock x:Name="LblBtnInstallMod" Text="⚡ Cài đặt / Cập nhật Mod v1.0.0" />
+                                            </Button>
+                                            <Button x:Name="BtnOpenExplorer" Content="Mở thư mục Game" Style="{StaticResource SecondaryButton}" Margin="0,0,10,6" Click="OnExplorerGameDirClick" />
+                                            <Button x:Name="BtnOpenCfg" Content="Mở file .cfg" Style="{StaticResource SecondaryButton}" Margin="0,0,10,6" Click="OnOpenCfgFileClick" />
+                                            <Button x:Name="BtnUninstallMod" Content="Gỡ Mod về nguyên bản" Style="{StaticResource SecondaryButton}" Margin="0,0,0,6" Click="OnUninstallModClick" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Verified SHA-256 GitHub Auto-Updater -->
+                                <Border Background="#12FFFFFF" BorderBrush="{StaticResource TileBorder}" BorderThickness="1" CornerRadius="14" Padding="18,16">
+                                    <StackPanel>
+                                        <TextBlock x:Name="LblUpdaterHeader" Text="Tự động cập nhật an toàn (GitHub Releases + SHA-256)" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblUpdaterDesc"
+                                                   Text="Chỉ tải từ tên miền HTTPS chính thức của GitHub và tự động kiểm tra mã băm SHA-256 (SHA256SUMS.txt) trước khi thay thế file."
+                                                   FontSize="12.2"
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,10" />
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="10" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="TxtGitHubRepo" Style="{StaticResource DarkTextBox}" LostFocus="OnSaveUpdatePrefsLostFocus" />
+                                            <Button x:Name="BtnSaveRepo" Grid.Column="2" Content="Lưu kho GitHub" Style="{StaticResource SecondaryButton}" Click="OnSaveUpdatePrefsClick" />
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblAutoCheck" Text="Tự động kiểm tra cập nhật mỗi khi mở TBH Auto" VerticalAlignment="Center" FontSize="12.8" Foreground="{StaticResource DetailText}" />
+                                            <CheckBox x:Name="SwAutoCheckUpdates" Grid.Column="1" Style="{StaticResource CrimsonSwitch}" Click="OnSaveUpdatePrefsClick" />
+                                        </Grid>
+
+                                        <TextBlock x:Name="UpdateStatusText" Text="TBH Auto Community v1.0.0" FontSize="12.5" Foreground="{StaticResource CrimsonSoft}" Margin="0,0,0,12" TextWrapping="Wrap" />
+
+                                        <WrapPanel>
+                                            <Button x:Name="BtnCheckUpdate" Style="{StaticResource SecondaryButton}" Height="36" Padding="16,0" Margin="0,0,10,6" Click="OnCheckUpdateClick">
+                                                <TextBlock x:Name="LblBtnCheckUpdate" Text="↻ Kiểm tra cập nhật ngay" />
+                                            </Button>
+                                            <Button x:Name="BtnApplyUpdate" Style="{StaticResource PrimaryButton}" Height="36" Padding="18,0" Margin="0,0,10,6" Visibility="Collapsed" Click="OnApplyUpdateClick">
+                                                <TextBlock x:Name="LblBtnApplyUpdate" Text="⬇ Tải &amp; Cập nhật ngay" />
+                                            </Button>
+                                            <Button x:Name="BtnOpenRelease" Content="Mở trang Release" Style="{StaticResource SecondaryButton}" Height="36" Margin="0,0,0,6" Visibility="Collapsed" Click="OnOpenReleasePageClick" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- SECTION B: CUBE & SAFETY LIMITS -->
+                            <StackPanel x:Name="PanelSettingsCube" Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                                    <controls:GlowIcon Glyph="&#xF158;" IconSize="48" />
+                                    <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblSetCubeTitle" Text="Cube &amp; Giới hạn an toàn mỗi chu kỳ" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblSetCubeSub" Text="Kiểm soát số mẻ xử lý tối đa để game luôn mượt và bảo vệ vật phẩm quý" FontSize="13" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Border Background="#12FFFFFF" BorderBrush="{StaticResource TileBorder}" BorderThickness="1" CornerRadius="14" Padding="18,16">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock x:Name="LblAutoOpenCube" Text="Tự động mở bảng Cube khi tới chu kỳ" FontSize="13.5" FontWeight="SemiBold" />
+                                                <TextBlock x:Name="LblAutoOpenCubeSub" Text="Tự bật menu chính và mở bảng Cube nếu đang đóng" FontSize="12" Foreground="{StaticResource TextSecondary}" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="SwAutoOpenCube" Grid.Column="1" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock x:Name="LblRepeatSynth" Text="Ghép liên hoàn khi Cube điền đủ 9 ô Trang bị" FontSize="13.5" FontWeight="SemiBold" />
+                                                <TextBlock x:Name="LblRepeatSynthSub" Text="Tiếp tục ghép thêm mẻ mới ngay trong cùng vòng nếu túi đồ vẫn đủ 9 trang bị cùng cấp" FontSize="12" Foreground="{StaticResource TextSecondary}" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="SwRepeatFullSynth" Grid.Column="1" Style="{StaticResource CrimsonSwitch}" Click="OnFeatureSwitchChanged" />
+                                        </Grid>
+
+                                        <Border Height="1" Background="{StaticResource Hairline}" Margin="0,0,0,14" />
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="100" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblMaxSynthRep" Text="Số lần ghép Trang bị liên tiếp tối đa / vòng:" VerticalAlignment="Center" FontSize="13" />
+                                            <TextBox x:Name="TxtMaxSynthRepeats" Grid.Column="1" Style="{StaticResource DarkTextBox}" TextAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="100" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblMaxCorrBat" Text="Số mẻ Ăn Mòn tối đa / vòng (mỗi mẻ 9 ô):" VerticalAlignment="Center" FontSize="13" />
+                                            <TextBox x:Name="TxtMaxCorrosionBatches" Grid.Column="1" Style="{StaticResource DarkTextBox}" TextAlignment="Center" />
+                                        </Grid>
+
+                                        <Button x:Name="BtnSaveLimits" Content="✔ Lưu thông số giới hạn" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Height="38" Click="OnSaveAdvancedSettingsClick" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- SECTION C: TIMING & DELAYS -->
+                            <StackPanel x:Name="PanelSettingsTiming" Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                                    <controls:GlowIcon Glyph="&#xE823;" IconSize="48" />
+                                    <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblSetTimeTitle" Text="Nhịp độ &amp; Độ trễ thao tác" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold" />
+                                        <TextBlock x:Name="LblSetTimeSub" Text="Điều chỉnh thời gian chờ giữa các bước bấm để phù hợp cấu hình máy" FontSize="13" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Border Background="#12FFFFFF" BorderBrush="{StaticResource TileBorder}" BorderThickness="1" CornerRadius="14" Padding="18,16">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="100" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblAfterFill" Text="Chờ sau khi điền ô Cube trước khi bấm (giây):" VerticalAlignment="Center" FontSize="13" />
+                                            <TextBox x:Name="TxtAfterFillSec" Grid.Column="1" Style="{StaticResource DarkTextBox}" TextAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="100" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblAfterSynth" Text="Chờ sau khi bấm kích hoạt Cube (giây):" VerticalAlignment="Center" FontSize="13" />
+                                            <TextBox x:Name="TxtAfterSynthSec" Grid.Column="1" Style="{StaticResource DarkTextBox}" TextAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="100" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblAfterCorr" Text="Độ trễ đưa từng món vào Ăn Mòn (giây):" VerticalAlignment="Center" FontSize="13" />
+                                            <TextBox x:Name="TxtAfterCorrosionSec" Grid.Column="1" Style="{StaticResource DarkTextBox}" TextAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="100" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="LblIdleSec" Text="Chuột đứng yên bao lâu thì chạy tiếp (giây):" VerticalAlignment="Center" FontSize="13" />
+                                            <TextBox x:Name="TxtActivityIdleSec" Grid.Column="1" Style="{StaticResource DarkTextBox}" TextAlignment="Center" />
+                                        </Grid>
+
+                                        <Button x:Name="BtnSaveTiming" Content="✔ Lưu thông số độ trễ" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Height="38" Click="OnSaveAdvancedSettingsClick" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <!-- ==================== VIEW 3: FULL LOGS ==================== -->
+            <Grid x:Name="LogsView"
+                  Grid.Row="1"
+                  Visibility="Collapsed"
+                  MaxWidth="1120"
+                  Margin="26,20,26,22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <ComboBox x:Name="CmbLogFilter" Width="210" Style="{StaticResource DarkComboBox}" SelectionChanged="OnLogFilterChanged">
+                            <ComboBoxItem Content="Tất cả dòng nhật ký" Tag="ALL" IsSelected="True" />
+                            <ComboBoxItem Content="Chỉ Cảnh báo &amp; Lỗi" Tag="WARN_ERR" />
+                            <ComboBoxItem Content="Tổng hợp &amp; Cube" Tag="CUBE" />
+                            <ComboBoxItem Content="Ăn Mòn &amp; Cất Kho" Tag="CORR_STASH" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="BtnRefreshLogs" Content="Làm mới" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnRefreshLogsClick" />
+                        <Button x:Name="BtnCopyLogs" Content="Sao chép nhật ký" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnCopyLogsClick" />
+                        <Button x:Name="BtnOpenLogFile" Content="Mở LogOutput.log" Style="{StaticResource SecondaryButton}" Click="OnOpenLogFileClick" />
+                    </StackPanel>
+                </Grid>
+
+                <Border Grid.Row="1"
+                        CornerRadius="{StaticResource CornerLarge}"
+                        Background="{StaticResource ConsoleSurface}"
+                        BorderBrush="{StaticResource TileBorder}"
+                        BorderThickness="1"
+                        Padding="14">
+                    <TextBox x:Name="FullLogBox"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="#EFE6EA"
+                             FontFamily="Cascadia Mono, Consolas"
+                             FontSize="12.5"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" />
+                </Border>
+            </Grid>
+
+            <!-- Floating Toast Notification -->
+            <Border x:Name="ToastBanner"
+                    Grid.Row="1"
+                    Visibility="Collapsed"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,26"
+                    Padding="18,10"
+                    CornerRadius="22"
+                    Background="#E81E0E14"
+                    BorderBrush="{StaticResource CardBorder}"
+                    BorderThickness="1.2"
+                    Effect="{StaticResource CardShadow}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE73E;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource CrimsonLight}" VerticalAlignment="Center" Margin="0,0,9,0" />
+                    <TextBlock x:Name="ToastText" Text="..." FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
