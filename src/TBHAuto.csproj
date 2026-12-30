@@ -9,6 +9,11 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>TBHAuto</AssemblyName>
     <Product>TBH Auto Community</Product>
+    <Authors>HairNhor (NHH)</Authors>
+    <Company>HairNhor</Company>
+    <Copyright>Copyright © 2026 HairNhor (NHH)</Copyright>
+    <Description>Clean QoL Cube &amp; Stash automation companion for Taskbar Hero</Description>
+    <RepositoryUrl>https://github.com/HairNhor/TBHAuto</RepositoryUrl>
     <Version>1.0.0</Version>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>

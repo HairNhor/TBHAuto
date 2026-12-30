@@ -1,5 +1,8 @@
 # TBH Auto — Community Edition (`v1.0.0`)
 
+**Author / Tác giả:** **HairNhor (NHH)** — [github.com/HairNhor/TBHAuto](https://github.com/HairNhor/TBHAuto)  
+**VirusTotal (`v1.0.0`):** `0/67 Clean` — [View Scan Report](https://www.virustotal.com/gui/file/ba1757d45ca1ee46b5766366554c88eec6764488f41fb92edd800fa8994b2894)
+
 A clean, open-source **Quality-of-Life (QoL)** automation companion for **Taskbar Hero** (Windows Steam, tested on `v1.4.4`).  
 *Công cụ tự động hóa tiện ích (QoL) mã nguồn mở, sạch & an toàn cho **Taskbar Hero** trên Windows Steam.*
 
@@ -33,6 +36,8 @@ A clean, open-source **Quality-of-Life (QoL)** automation companion for **Taskba
 
 ---
 
-## ⚠️ Disclaimer / Miễn trừ trách nhiệm
+## ⚠️ Disclaimer & Copyright / Bản quyền & Miễn trừ trách nhiệm
 
-This project is an independent, non-commercial community QoL utility and is not affiliated with or endorsed by the developers of *Taskbar Hero*. Use at your own discretion. Licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for BepInEx & Doorstop attributions.
+- **Copyright © 2026 HairNhor (NHH)**. Released under the [MIT License](LICENSE).
+- If you redistribute or fork this project, please retain attribution to **HairNhor** ([github.com/HairNhor/TBHAuto](https://github.com/HairNhor/TBHAuto)).
+- This project is an independent, non-commercial community QoL utility and is not affiliated with or endorsed by the developers of *Taskbar Hero*. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for BepInEx & Doorstop attributions.
