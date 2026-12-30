@@ -72,8 +72,9 @@ public sealed class TbhConfigModel
 
 public sealed class AppPreferences
 {
+    public const string DefaultGitHubRepo = "HairNhor/TBHAuto";
     public string GameDir { get; set; } = "";
-    public string GitHubRepo { get; set; } = "";
+    public string GitHubRepo { get; set; } = DefaultGitHubRepo;
     public bool AutoCheckUpdates { get; set; } = true;
     public string Language { get; set; } = "vi";
 }
@@ -151,7 +152,11 @@ public static class TbhService
                 using var doc = JsonDocument.Parse(File.ReadAllText(PrefsPath));
                 var r = doc.RootElement;
                 if (r.TryGetProperty("gameDir", out var gd)) p.GameDir = gd.GetString() ?? "";
-                if (r.TryGetProperty("githubRepo", out var gr)) p.GitHubRepo = gr.GetString() ?? "";
+                if (r.TryGetProperty("githubRepo", out var gr))
+                {
+                    string repoVal = gr.GetString() ?? "";
+                    p.GitHubRepo = string.IsNullOrWhiteSpace(repoVal) ? AppPreferences.DefaultGitHubRepo : repoVal;
+                }
                 if (r.TryGetProperty("autoCheckUpdates", out var ac) && (ac.ValueKind == JsonValueKind.True || ac.ValueKind == JsonValueKind.False))
                     p.AutoCheckUpdates = ac.GetBoolean();
                 if (r.TryGetProperty("language", out var lg))
